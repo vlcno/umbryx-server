@@ -3681,8 +3681,8 @@ function renderResults(m) {
       messageEl(msg, null, true));
   });
   const more = m.total > m.results.length ? h('div', { class: 'results-empty', text: `Showing the newest ${m.results.length}. Add words to narrow it down.` }) : null;
-  panel.replaceChildren(head, filters, facets, h('div', { class: 'results-list' },
-    items.length ? items : h('div', { class: 'results-empty', text: 'No messages match.' }), more));
+  panel.replaceChildren(...[head, filters, facets, h('div', { class: 'results-list' },
+    items.length ? items : h('div', { class: 'results-empty', text: 'No messages match.' }), more)].filter(Boolean));
 }
 
 function closeSearchList() {
